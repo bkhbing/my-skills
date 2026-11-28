@@ -6,7 +6,7 @@
 
 | Skill 名称 | 描述 | 入口路径 |
 | :--- | :--- | :--- |
-| **orca-bot-creator** | 设计并配置 Orca Bot 及其标准化 5 段式 SOUL.md 的工作流指南 | [`orca-bot-creator/SKILL.md`](orca-bot-creator/SKILL.md) |
+| **orca-bot-creator** | 设计并配置 Orca Bot 及其标准化 5 段式 SOUL.md 的工作流指南。包含需求分析、适配 Skill 检索分级推荐、权限与模型选型及规范模版编写。 | [`orca-bot-creator/SKILL.md`](orca-bot-creator/SKILL.md) |
 
 ---
 

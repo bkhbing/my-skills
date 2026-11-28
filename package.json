@@ -1,0 +1,22 @@
+{
+  "name": "@bkhbing/my-skills",
+  "version": "1.0.0",
+  "description": "Agent Skills collection installer",
+  "main": "bin/cli.js",
+  "bin": {
+    "my-skills": "bin/cli.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bkhbing/my-skills.git"
+  },
+  "keywords": [
+    "agent-skills",
+    "orca",
+    "skills",
+    "claude",
+    "antigravity"
+  ],
+  "author": "bkhbing",
+  "license": "MIT"
+}

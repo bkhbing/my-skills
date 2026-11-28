@@ -8,13 +8,33 @@
 | :--- | :--- | :--- |
 | **orca-bot-creator** | 设计并配置 Orca Bot 及其标准化 5 段式 SOUL.md 的工作流指南 | [`orca-bot-creator/SKILL.md`](orca-bot-creator/SKILL.md) |
 
-## 使用方法
+---
 
-### 方式 1：Git Clone 安装到本地 Skills 目录
+## 安装与使用
+
+### 方式 1：通过 `npx` 免安装直接运行（推荐）
+
+无需 git clone，在任意项目的终端执行即可直接拉取并安装：
+
 ```bash
-# 进入你所用工具的 skills 目录（如 ~/.orca/skills、~/.claude/skills 或项目根目录下的 .gemini/config/skills/ 等）
+# 1. 默认安装到当前目录的 ./skills 下
+npx github:bkhbing/my-skills orca-bot-creator
+
+# 2. 安装全部 Skills 到特定目录（例如 Orca 技能目录）
+npx github:bkhbing/my-skills all --dest ~/.orca/skills
+
+# 3. 查看所有可用 Skills
+npx github:bkhbing/my-skills --list
+```
+
+### 方式 2：Git Clone 到本地 Skills 目录
+```bash
+# 进入你所用工具的 skills 目录
 git clone https://github.com/bkhbing/my-skills.git
 ```
 
-### 方式 2：单独复制指定 Skill
-直接将 `orca-bot-creator` 目录复制到对应环境的 skills 路径中即可生效。
+### 方式 3：单文件直接拉取
+```bash
+mkdir -p orca-bot-creator
+curl -fsSL https://raw.githubusercontent.com/bkhbing/my-skills/main/orca-bot-creator/SKILL.md -o orca-bot-creator/SKILL.md
+```

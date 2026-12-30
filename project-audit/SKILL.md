@@ -36,7 +36,7 @@ description: 对现有软件项目进行系统性代码审计、Bug 挖掘和工
 - 阅读源代码、配置、文档、依赖清单和测试。
 - 执行不会修改项目状态的静态检查。
 - 在安全、隔离的环境中运行现有测试。
-- 创建临时验证脚本或临时测试，但不得覆盖项目文件。
+- 创建临时验证脚本或临时测试，但必须放在目标仓库外部（例如 `/tmp`），不得覆盖或污染项目文件。
 - 检查 Git diff 和历史信息（只读）。
 
 未经用户明确授权，禁止：
@@ -198,6 +198,8 @@ description: 对现有软件项目进行系统性代码审计、Bug 挖掘和工
 
 ## 4. Bug 报告格式
 
+输出 Bug 时可参考并加载模板 [templates/bug-report.md](templates/bug-report.md)，保持以下字段与章节结构一致：
+
 ### [BUG-001] 问题标题
 
 - **类型**：业务逻辑 / 并发 / 安全 / 资源管理 / 其他
@@ -207,7 +209,10 @@ description: 对现有软件项目进行系统性代码审计、Bug 挖掘和工
 - **影响范围**：受影响模块、接口或数据
 
 **问题描述**  
-说明问题表现及其根因，引用具体代码证据。
+说明问题现象和受影响行为，引用具体代码证据。
+
+**问题原因**  
+说明导致问题的根本原因及相关实现细节。
 
 **触发条件**  
 列出必要的输入、状态、时序、权限或环境条件。
@@ -222,7 +227,7 @@ description: 对现有软件项目进行系统性代码审计、Bug 挖掘和工
 正常情况下应该发生什么。
 
 **实际结果**  
-当前实现会发生什么。未实际运行时明确标注“推导结果，尚未实测”。
+当前实现会发生什么。未实际运行时明确标注“尚未实测”。
 
 **影响分析**  
 说明业务、数据、安全和可用性影响。
@@ -233,9 +238,13 @@ description: 对现有软件项目进行系统性代码审计、Bug 挖掘和工
 **验证方案**  
 列出回归测试、边界测试和异常场景。
 
+> 未实际运行验证时，明确标记为“尚未实测”，不得虚构结果。
+
 如果某项信息不适用，写明原因；不得编造内容。
 
 ## 5. 优化项报告格式
+
+输出优化项时可参考并加载模板 [templates/optimization-report.md](templates/optimization-report.md)，保持以下字段与章节结构一致：
 
 ### [OPT-001] 优化项标题
 
@@ -260,42 +269,80 @@ description: 对现有软件项目进行系统性代码审计、Bug 挖掘和工
 
 ## 6. 最终审计报告
 
+输出完整审计报告时应先读取模板 [templates/audit-report.md](templates/audit-report.md)，保持以下章节与表格结构一致：
+
 # 项目审计报告
 
 ## 1. 审计概况
 - 项目名称：
 - 技术栈：
 - 审计范围：
-- 检查文件/模块：
-- 使用的检查工具：
-- 实际执行的测试：
+- 检查模块/文件：
+- 审计日期：
+- 执行工具与命令：
 
 ## 2. 结论摘要
 用简洁语言说明整体风险和最值得关注的发现。
 
 ## 3. 风险统计
-分别统计 P0、P1、P2、P3、P4，以及已验证、高可信、待验证数量。
+| 等级 | 数量 | 说明 |
+|---|---:|---|
+| P0 | 0 | |
+| P1 | 0 | |
+| P2 | 0 | |
+| P3 | 0 | |
+| P4 | 0 | |
+
+可信度统计：已验证 __；高可信 __；待验证 __。
 
 ## 4. Bug 清单
-按严重程度排序，逐项使用 Bug 报告格式。
+按严重程度排序，逐项使用 Bug 报告格式（见 [templates/bug-report.md](templates/bug-report.md)）。
 
 ## 5. 优化建议
-按收益、风险和实施成本排序，逐项使用优化报告格式。
+按收益、风险和实施成本排序，逐项使用优化项报告格式（见 [templates/optimization-report.md](templates/optimization-report.md)）。
 
-## 6. 验证记录
-列出实际执行的命令、测试结果、未执行项目和环境限制。区分“未执行”“执行失败”和“通过”。
+## 6. 测试与验证记录
+| 命令/测试 | 是否执行 | 结果 | 备注 |
+|---|---|---|---|
+
+区分“未执行”“执行失败”和“通过”，如实记录环境限制。
 
 ## 7. 未覆盖范围与假设
 说明无法访问的模块、未确认的业务规则、缺失环境或数据，以及由此产生的审计盲区。
 
 ## 8. 建议处理顺序
-分为立即处理、近期处理、后续优化和暂不建议修改。
+1. 立即处理：
+2. 近期处理：
+3. 后续优化：
+4. 暂不建议修改：
 
 ## 7. 技术栈专项审计
 
-识别技术栈后，按需读取 `references/language-specific/` 中对应指南。专项清单是提示，不代表每个项目都必须检查所有条目。
+识别技术栈后，按需读取 [`references/language-specific/`](references/language-specific/) 中对应指南。专项清单是提示，不代表每个项目都必须检查所有条目。
 
-## 8. 完成标准
+## 8. 参考资料与模板
+
+按需读取，不必在每次审计中加载全部文件：
+
+### References
+
+- [references/audit-workflow.md](references/audit-workflow.md)：启动审计、控制大型项目分批范围以及整理取证证据时读取。
+- [references/architecture-audit.md](references/architecture-audit.md)：审查模块边界、依赖方向、数据所有权和故障隔离时读取。
+- [references/bug-hunting.md](references/bug-hunting.md)：深入排查边界条件、状态机、故障恢复与数据一致性缺陷时读取。
+- [references/concurrency-audit.md](references/concurrency-audit.md)：检查共享可变状态、锁、任务生命周期和并发资源上限时读取。
+- [references/performance-audit.md](references/performance-audit.md)：分析 N+1 查询、缓存策略、锁竞争、资源热点与基准测量方案时读取。
+- [references/security-audit.md](references/security-audit.md)：排查信任边界、注入、越权、SSRF、敏感信息泄露与依赖漏洞时读取。
+- [`references/language-specific/`](references/language-specific/)：识别项目技术栈后按需读取对应语言清单，当前包含 [go.md](references/language-specific/go.md)、[java.md](references/language-specific/java.md)、[python.md](references/language-specific/python.md)、[typescript.md](references/language-specific/typescript.md)。
+
+### Templates
+
+- [templates/audit-report.md](templates/audit-report.md)：生成最终项目审计报告时使用。
+- [templates/bug-report.md](templates/bug-report.md)：撰写单个 Bug 条目时使用。
+- [templates/optimization-report.md](templates/optimization-report.md)：撰写单个优化建议条目时使用。
+
+原始模板只读，不要把具体项目的审计结果写回 `templates/`。
+
+## 9. 完成标准
 
 一次审计只有满足以下条件才算完成：
 
